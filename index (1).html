@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Enduy</title>
+
+<!-- Teks yang muncul waktu link dikirim lewat WhatsApp/IG -->
+<meta property="og:title" content="Untuk Enduy">
+<meta property="og:description" content="Mungkin ini yang terakhir. Bacanya pelan-pelan, ya.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#eeece8;
+    --ink:#34363c;
+    --muted:#868b94;
+    --accent:#5f7390;
+    --bg1:#0f1319;
+    --bg2:#28303d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    color:var(--ink);
+    background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%) fixed;
+    min-height:100vh;
+    line-height:1.9;
+    font-size:1.22rem;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Halaman pembuka ---------- */
+  #cover{
+    position:fixed;inset:0;z-index:20;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;color:#dfe3ea;
+    background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%);
+    transition:opacity 2.6s ease, visibility 2.6s ease;
+  }
+  #cover.hilang{opacity:0;visibility:hidden}
+  #cover .kecil{font-size:1rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6}
+  #cover h1{
+    font-family:'Caveat',cursive;font-weight:500;
+    font-size:clamp(3rem,10vw,5rem);line-height:1.1;margin:.6rem 0 1rem;
+  }
+  #cover p{max-width:26rem;opacity:.8;font-style:italic}
+  #buka{
+    margin-top:2.5rem;padding:.85rem 2.2rem;
+    font:inherit;font-size:1.05rem;letter-spacing:.08em;
+    color:#dfe3ea;background:transparent;
+    border:1px solid rgba(223,227,234,.4);border-radius:999px;cursor:pointer;
+    transition:background .3s,color .3s;
+  }
+  #buka:hover,#buka:focus-visible{background:#dfe3ea;color:var(--bg1);outline:none}
+  .denyut{animation:denyut 4s ease-in-out infinite}
+  @keyframes denyut{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* ---------- Surat ---------- */
+  main{padding:4rem 1.1rem 7rem}
+  .kertas{
+    max-width:660px;margin:0 auto;
+    background:var(--paper);
+    padding:clamp(2rem,6vw,4rem) clamp(1.4rem,6vw,4rem);
+    border-radius:4px;
+    box-shadow:0 30px 90px rgba(0,0,0,.55);
+    position:relative;z-index:2;
+  }
+  .tanggal{color:var(--muted);font-style:italic;font-size:1rem;margin-bottom:2rem}
+  .sapaan{font-family:'Caveat',cursive;font-size:2.3rem;color:var(--accent);margin-bottom:1.2rem;line-height:1.3}
+  .kertas p{margin-bottom:1.4rem}
+  .kertas h2{
+    font-weight:500;font-style:italic;font-size:1.5rem;
+    color:var(--accent);margin:2.6rem 0 1rem;
+  }
+  .pemisah{text-align:center;color:var(--muted);letter-spacing:.6em;margin:2.4rem 0}
+  .kutipan{
+    border-left:2px solid var(--accent);padding-left:1.2rem;
+    font-style:italic;color:#4d525c;
+  }
+  .bisik{
+    text-align:center;font-style:italic;font-size:1.32rem;
+    color:var(--accent);line-height:1.75;margin:2.4rem auto;max-width:30rem;
+  }
+  .penutup{margin-top:3rem}
+  .ttd{font-family:'Caveat',cursive;font-size:2.4rem;color:var(--ink);line-height:1.2;margin-top:.4rem}
+
+  /* muncul pelan-pelan saat di-scroll */
+  .js .muncul{opacity:0;transform:translateY(18px);transition:opacity 1.8s ease,transform 1.8s ease}
+  .js .muncul.tampil{opacity:1;transform:none}
+
+  /* ---------- Tombol musik ---------- */
+  #musik{
+    position:fixed;right:1rem;bottom:1rem;z-index:10;
+    display:none;align-items:center;gap:.6rem;
+    max-width:calc(100% - 2rem);
+    padding:.55rem 1rem .55rem .6rem;
+    font:inherit;font-size:.95rem;color:#dfe3ea;
+    background:rgba(15,19,25,.85);backdrop-filter:blur(6px);
+    border:1px solid rgba(223,227,234,.2);border-radius:999px;cursor:pointer;
+  }
+  #musik .ikon{
+    width:2rem;height:2rem;flex:none;border-radius:50%;
+    display:grid;place-items:center;background:var(--accent);font-size:.85rem;
+  }
+  #musik .judul{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #musik.main .ikon{animation:putar 9s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
+
+  /* pemutar YouTube disembunyikan, cuma suaranya yang dipakai */
+  #yt-wrap{position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none;overflow:hidden}
+
+  #hujan{position:fixed;inset:0;z-index:1;pointer-events:none}
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%);
+  }
+  #cover{z-index:20}
+  #musik{z-index:10}
+
+  @media (prefers-reduced-motion:reduce){
+    .js .muncul{opacity:1;transform:none;transition:none}
+    .denyut,#musik.main .ikon{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="hujan" aria-hidden="true"></canvas>
+
+<!-- =========================================================
+     HALAMAN PEMBUKA
+     Tombol ini juga yang menyalakan lagu (browser tidak
+     mengizinkan lagu berbunyi sendiri sebelum ada klik).
+     ========================================================= -->
+<section id="cover">
+  <span class="kecil">surat terakhir</span>
+  <h1>Untuk Enduy</h1>
+  <p>Satu tahun yang lalu, aku bilang sesuatu ke kamu. Sebelum semuanya selesai, ada yang masih ingin aku ceritakan.</p>
+  <button id="buka" class="denyut">baca pelan-pelan</button>
+</section>
+
+<!-- =========================================================
+     ISI SURAT. Ganti semua teks di dalam <p> ... </p>
+     Tambah paragraf: salin satu baris <p class="muncul">...</p>
+     ========================================================= -->
+<main>
+  <article class="kertas">
+    <div class="tanggal muncul">Jumat, 18 Desember 2026</div>
+
+
+    <div class="sapaan muncul">Untuk Enduy,</div>
+
+
+    <p class="muncul">
+      Besok, tanggal 19 Desember, genap satu tahun sejak aku menyatakan perasaanku padamu. Aku masih ingat malam itu, ketika kita bercerita panjang, dan kamu bilang ingin mengenal aku lebih dulu.
+    </p>
+
+    <p class="muncul">
+      Maka anggap saja surat ini kelanjutan dari malam itu. Ada hal-hal tentang aku yang mungkin perlu kamu tahu, sebelum kita lulus dan berjalan ke arah masing-masing. Bacalah pelan-pelan, sambil mendengarkan lagunya.
+    </p>
+
+    <div class="pemisah muncul">· · ·</div>
+
+
+    <p class="muncul">
+      Kamu dan teman-teman sering bertanya, dan kamu pun pernah menanyakannya langsung padaku: kenapa aku selalu marah-marah? Sebenarnya ada alasannya. Aku tidak ingat apakah dulu pernah menceritakan ini padamu.
+    </p>
+
+    <p class="muncul">
+      Waktu kecil, aku hampir tidak punya sosok untuk dijadikan panutan. Aku sering bertanya dalam hati, kepada siapa sebenarnya aku harus belajar menjalani hidup? Ayahku seorang kepala sekolah yang sibuk dengan pekerjaannya, dan hanya pulang dua atau tiga minggu sekali. Kakak pertamaku sudah kuliah di Bandung, lalu bekerja. Sementara kakak keduaku, setiap kali aku mencoba mendekat dan mencari perhatiannya, ia justru menjauh, seolah tidak suka aku ada di dekatnya.
+    </p>
+
+    <p class="muncul">
+      Ada satu hari yang masih tertinggal di ingatanku. Sepulang sekolah SD, aku berjalan berdua dengan seorang teman. Di tengah jalan, ayahnya datang menghentikan langkahnya dan mengajaknya pulang bersama. Aku pun melanjutkan jalan sendirian. Saat itu aku bertanya-tanya, di mana sosok ayah dalam hidupku? Sejak hari itu aku belajar satu hal: apa pun yang kuinginkan, harus kuusahakan sendiri.
+    </p>
+
+    <p class="muncul">
+      Mungkin itu juga yang kamu lihat setiap kali ada tugas kelompok, ketika tiba-tiba tugasnya sudah kuselesaikan lebih dulu. Sejak kecil aku terbiasa berpikir, daripada berharap pada orang lain, lebih baik kukerjakan sendiri apa yang memang menjadi tanggung jawabku. Cara menyelesaikan masalah, cara menghibur hatiku sendiri, semuanya kulakukan dengan caraku sendiri. Dan setiap ada masalah, aku memendamnya sendirian.
+    </p>
+
+    <p class="muncul">
+      Aku juga merasakan banyak pengkhianatan, bahkan dari teman yang paling dekat denganku. Kami sudah bersama sejak sebelum TK, lalu TK dan SD bersama, dan baru berpisah ketika SMP. Aku sudah menganggapnya saudara sendiri. Tapi ketika kami bertemu lagi di SMA, ia melakukan sesuatu yang sangat mengecewakanku.
+    </p>
+
+    <p class="muncul">
+      Dulu aku percaya semua orang itu baik. Karena itu, setiap kali ada yang berbuat jahat padaku, sakitnya terasa begitu dalam. Kenapa orang bisa melakukan hal yang jauh dari harapanku? Sejak saat itu aku sangat berhati-hati untuk berharap pada siapa pun. Kalau kamu pernah memperhatikan kenapa aku selalu diam setiap bertemu teman-teman atau orang baru, itu karena aku takut terlalu nyaman. Sebab jika aku sudah terlena dalam kenyamanan itu, lalu orang itu mengecewakanku lagi, lukanya akan jauh lebih dalam.
+    </p>
+
+    <p class="muncul">
+      Karena semua itu, aku terbiasa memendam perasaan. Caraku melampiaskannya adalah dengan "marah-marah" kepada orang, meski dalam nada bercanda. Marahku yang sebenarnya justru diam. Kalau aku benar-benar marah, aku akan menjauh dari orang itu.
+    </p>
+
+    <div class="pemisah muncul">· · ·</div>
+
+
+    <p class="muncul">
+      Jadi percayalah, tidak pernah sedikit pun terlintas di pikiranku untuk menyakiti hatimu. Ketika kamu dan teman-teman mengira aku menjauh, jujur, itu cukup menyakitkan bagiku. Karena aku tidak pernah merasa menjauhimu, entah karena aku pernah menyatakan perasaan padamu, atau karena hal lainnya. Tidak sama sekali.
+    </p>
+
+    <p class="muncul">
+      Mungkin kamu masih ingat, aku pernah bercerita tentang mantanku semasa SMP yang pernah kubuat menangis. Sejak saat itu aku sadar betapa berharganya seorang perempuan. Jika potensinya digunakan dengan baik, ia bisa membuat dunia ini menjadi tempat yang lebih baik. Setiap selesai shalat isya, aku selalu berdoa kepada Allah agar perempuan di seluruh dunia dianugerahi rasa malu dan dijaga kesuciannya.
+    </p>
+
+    <p class="muncul">
+      Itulah mengapa aku selalu berusaha berbuat baik kepada setiap perempuan, bahkan ketika ia menyakitiku. Aku tetap berusaha membalasnya dengan kebaikan, karena suatu hari ia akan menjadi ibu bagi anak-anaknya, dan dari kasih sayang seorang ibu yang baik, akan tumbuh generasi penerus yang baik untuk dunia ini. Karena itu pula aku menganggap setiap perempuan seperti ibuku sendiri, dan menjaga sikapku sebagaimana aku menjaganya di hadapan ibuku.
+    </p>
+
+    <p class="muncul kutipan">
+      Itu salah satu prinsip hidupku. Dan karena itu, tidak pernah sekali pun terlintas niat untuk menyakitimu.
+    </p>
+
+    <div class="pemisah muncul">· · ·</div>
+
+
+    <p class="muncul">
+      Sejak hari pertama aku menyatakan perasaan, aku tidak pernah bilang bahwa aku berhenti mencintaimu. Meski banyak duka yang harus kutahan selama mencintaimu, rasa itu masih ada, bahkan sampai hari ini.
+    </p>
+
+    <p class="muncul">
+      Setiap kali kamu bercerita tentang seseorang di masa lalumu, aku selalu menahan rasa itu. Dan ketika kamu bilang tidak ada lagi yang mencintaimu, tidak ada yang mau menikah denganmu, diam-diam aku selalu berkata dalam hati:
+    </p>
+
+    <p class="muncul bisik">
+      There's always someone.<br>And I'm the one who will always keep trying for you.<br>You just never realized it.
+    </p>
+
+    <p class="muncul">
+      Besok, genap satu tahun sejak hari itu. Dan jujur, aku masih selalu menunggu jawabannya: apakah kamu mau berjuang bersama, atau tidak.
+    </p>
+
+    <p class="muncul">
+      Awalnya aku ingin sekali mengajakmu pergi, menjelaskan semua ini, dan mendengar jawaban itu langsung darimu. Tapi aku sadar, siapalah aku sampai berani melakukan itu. Aku merasa belum punya hak untuknya.
+    </p>
+
+    <p class="muncul">
+      Namun setelah begitu banyak cobaan dan guncangan yang kualami sampai hari ini, kurasa jawaban itu boleh kamu kubur dalam-dalam. Cukup kamu dan Allah saja yang tahu.
+    </p>
+
+    <p class="muncul">
+      Tapi asal kamu tahu, <em>every part of me will always love you.</em> Hanya saja, aku sadar tidak semua yang kuinginkan harus kumiliki. Jangan mau ditumpang hidup aku.
+    </p>
+
+    <p class="muncul bisik">
+      I have always been fine in my darkness.<br>I fell in love with you because you are the light<br>that made me want to step out of the shadows.
+    </p>
+
+    <p class="muncul">
+      Tapi aku takut, justru akulah yang akan menarikmu masuk ke dalam gelapnya hidupku. Biarkan aku tetap seperti ini. Sejak kecil, mungkin memang sudah jalanku untuk memperjuangkan segalanya sendirian.
+    </p>
+
+    <p class="muncul">
+      Aku juga tahu, yang dibutuhkan seorang perempuan adalah kepastian, bukan perjuangan yang tidak tentu ke mana ujungnya. Dan dari semua kemungkinan masa depan yang pernah kubayangkan, apa pun yang akan terjadi padaku nanti, kalau kamu terus bersamaku, itu juga akan melukaimu.
+    </p>
+
+    <p class="muncul">
+      Mencintaiku itu seperti berjalan di atas bara api. Yang akan kamu rasakan hanyalah perih yang tak kunjung usai. Dalam Islam pun kita selalu diingatkan, semakin dekat seseorang dengan Allah, semakin banyak pula ujian yang Allah berikan.
+    </p>
+
+    <div class="pemisah muncul">· · ·</div>
+
+
+    <p class="muncul">
+      Aku ingin meminta maaf, jika selama ini aku pernah menyakitimu. Dan terima kasih, karena kamu selalu menjadi sumber hal-hal baik dalam hidupku.
+    </p>
+
+    <p class="muncul">
+      Semester ini aku pernah bilang ingin benar-benar menikmati setiap momen bersama. Semoga semua kebaikan yang kulakukan semester ini bisa menebus kesalahanku di semester lalu, ketika kamu ingin mengenalku, tapi aku justru menjauh. Dan semoga lewat surat ini, kamu bisa mengenalku sedikit lebih dalam.
+    </p>
+
+    <p class="muncul">
+      Semester ini benar-benar kunikmati, entah bersamamu, bersama Hidan, atau bersama Arlo. Dengan Hidan, aku berusaha menebus kesalahanku karena pernah meninggalkannya di semester lalu. Karena itu aku selalu berusaha ada bersamanya, berlari bersamanya ke mana pun. Bersama Arlo pun aku menikmati setiap kebersamaan yang ada.
+    </p>
+
+    <p class="muncul">
+      Dan bersamamu juga.
+    </p>
+
+    <p class="muncul">
+      Ke depannya, aku tidak melihat ada lagi hal yang bisa mempertemukan kita. Semester depan sudah tidak ada kelas, paling hanya Tugas Akhir 2. Kalaupun kita jadi pergi ke Jogja, itu akan menjadi momen yang benar-benar ingin kunikmati, bersama Kala, dan bersamamu&hellip;
+    </p>
+
+    <p class="muncul">
+      Kalaupun ini menjadi hari terakhir kita bersama, ada satu hadiah untukmu: sebuah kerudung. Aku ingin ia menjadi pengingat bahwa kamu harus selalu menjadi perempuan yang menjaga mahkotanya. Jadilah perempuan yang berharga, yang menjaga rasa malu dan kesuciannya. Bukan karena aku, tapi karena kamu memang perempuan yang memiliki semua itu.
+    </p>
+
+    <p class="muncul">
+      Tapi aku tidak ingin ini menjadi akhir dari segalanya. Jangan sampai karena surat ini kita justru saling menjauh lagi seperti dulu. Aku ingin kita tetap menjaga hubungan ini, meskipun pada akhirnya kita tetap menjadi teman dekat. Aku tidak ingin semester lalu terulang lagi. Kalau kamu butuh apa-apa, bilang saja.
+    </p>
+
+    <p class="muncul">
+      Oh iya, satu pesan lagi. Jangan tidur terlalu larut, makan yang benar, berolahraga, jangan satbred terus, cintai dirimu dengan cara yang benar, dan jagalah pikiranmu, ya.
+    </p>
+
+    <div class="penutup muncul">
+      <p>Terima kasih sudah menjadi Enduy yang selalu berbuat baik kepada orang-orang.</p>
+      <div class="ttd">— Ptuy</div>
+    </div>
+  </article>
+</main>
+
+<button id="musik" aria-label="Putar atau jeda lagu">
+  <span class="ikon">♪</span>
+  <span class="judul"></span>
+</button>
+<div id="yt-wrap"><div id="yt"></div></div>
+
+<script>
+/* =========================================================
+   PENGATURAN LAGU: cukup ubah bagian ini
+   Pilih SALAH SATU:
+   1) YouTube: isi youtubeId dengan kode di link video.
+      Contoh link: https://www.youtube.com/watch?v=AbCdEf12345
+      maka youtubeId: "AbCdEf12345"
+   2) File sendiri: taruh lagu.mp3 di folder yang sama,
+      lalu isi file: "lagu.mp3" (youtubeId biarkan kosong)
+   ========================================================= */
+const LAGU = {
+  judul: "All I Want — Kodaline",
+  youtubeId: "mtf7hC17IBM",
+  file: "",
+  mulaiDetik: 0      // kalau mau mulai dari detik tertentu
+};
+
+document.documentElement.classList.add('js');
+
+const cover = document.getElementById('cover');
+const tombolMusik = document.getElementById('musik');
+tombolMusik.querySelector('.judul').textContent = LAGU.judul;
+
+let sedangMain = false;
+let audio = null, yt = null, ytSiap = false, mauMain = false;
+
+function setStatus(main){
+  sedangMain = main;
+  tombolMusik.classList.toggle('main', main);
+  tombolMusik.querySelector('.ikon').textContent = main ? '♪' : '▶';
+}
+
+/* ---- Siapkan pemutar ---- */
+if (LAGU.file){
+  audio = new Audio(LAGU.file);
+  audio.loop = true;
+  audio.currentTime = LAGU.mulaiDetik || 0;
+  tombolMusik.style.display = 'flex';
+} else if (LAGU.youtubeId){
+  tombolMusik.style.display = 'flex';
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady = function(){
+    yt = new YT.Player('yt', {
+      width: 200, height: 200,
+      videoId: LAGU.youtubeId,
+      playerVars: { playsinline: 1, loop: 1, playlist: LAGU.youtubeId, start: LAGU.mulaiDetik || 0, controls: 0 },
+      events: {
+        onReady: () => { ytSiap = true; if (mauMain) yt.playVideo(); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) setStatus(true);
+          if (e.data === YT.PlayerState.PAUSED) setStatus(false);
+        }
+      }
+    });
+  };
+}
+
+function putar(){
+  if (audio){ audio.play().then(() => setStatus(true)).catch(() => setStatus(false)); }
+  else if (yt && ytSiap){ yt.playVideo(); }
+  else if (LAGU.youtubeId){ mauMain = true; }
+}
+function jeda(){
+  if (audio){ audio.pause(); setStatus(false); }
+  else if (yt && ytSiap){ yt.pauseVideo(); }
+}
+
+/* ---- Buka surat ---- */
+document.getElementById('buka').addEventListener('click', () => {
+  putar();
+  cover.classList.add('hilang');
+  window.scrollTo(0, 0);
+});
+
+tombolMusik.addEventListener('click', () => sedangMain ? jeda() : putar());
+
+/* ---- Butiran cahaya yang turun pelan ---- */
+(function(){
+  const c = document.getElementById('hujan');
+  const ctx = c.getContext('2d');
+  const diam = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, butir = [];
+  function ukuran(){
+    const d = window.devicePixelRatio || 1;
+    w = innerWidth; h = innerHeight;
+    c.width = w * d; c.height = h * d; ctx.setTransform(d,0,0,d,0,0);
+  }
+  ukuran(); addEventListener('resize', ukuran);
+  const jumlah = Math.round(Math.min(70, innerWidth / 18));
+  for (let i = 0; i < jumlah; i++){
+    butir.push({ x: Math.random()*w, y: Math.random()*h, r: .6 + Math.random()*1.6,
+                 v: .15 + Math.random()*.45, a: .15 + Math.random()*.35, g: Math.random()*6.28 });
+  }
+  function gambar(){
+    ctx.clearRect(0,0,w,h);
+    for (const b of butir){
+      b.y += b.v; b.g += .01; b.x += Math.sin(b.g) * .15;
+      if (b.y > h + 5){ b.y = -5; b.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(210,220,235,' + b.a + ')'; ctx.fill();
+    }
+    if (!diam) requestAnimationFrame(gambar);
+  }
+  gambar();
+})();
+
+/* ---- Paragraf muncul satu per satu saat di-scroll ---- */
+const pengamat = new IntersectionObserver(entri => {
+  entri.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('tampil'); pengamat.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.muncul').forEach(el => pengamat.observe(el));
+</script>
+</body>
+</html>
